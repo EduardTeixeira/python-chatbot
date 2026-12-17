@@ -1,0 +1,36 @@
+from chatterbot import ChatBot
+from chatterbot.trainers import ListTrainer
+
+from spacy.cli import download
+
+download("en_core_web_sm")
+
+class ENGSM:
+    ISO_639_1 = 'en_core_web_sm'
+
+#chatbot = ChatBot("BotTw", tagger_language=ENGSM)
+chatbot = ChatBot("BotTw")
+
+sentenca = [
+    "opa",
+    "como vai?",
+    "Qual seu nome?",
+    "Sou o BotTw e vou te ajudar na carreira de tecnologia",
+    "Qual formação você indica em python?",
+    "Recomendo a Formação Flask",
+    "Qual tecnologia está em alta no momento?",
+    "Flutter"
+]
+
+treino = ListTrainer(chatbot)
+treino.train(sentenca)
+
+while True:
+    mensagem = input("Envie uma mensagem para o bot: \n")
+    if mensagem.lower() == "quit" or mensagem.lower() == "sair" :
+        break
+    resposta = chatbot.get_response(mensagem)
+    if float(resposta.confidence) > 0.4:
+        print("BotTW: ", resposta)
+    else:
+        print("BotTW: Ainda não sei responder essa pergunta")
